@@ -1,0 +1,72 @@
+const ANIMALS = [
+  'Chameau',
+  'Tigre',
+  'Lion',
+  'Renard',
+  'Loup',
+  'Aigle',
+  'Hibou',
+  'Singe',
+  'Panda',
+  'Koala',
+  'Guepard',
+  'Jaguar',
+  'Varan',
+  'Requin',
+  'Dauphin',
+  'Baleine',
+  'Pieuvre',
+  'Condor',
+  'Flamant',
+  'Panthere',
+  'Crocodile',
+  'Gorille',
+  'Lynx',
+  'Bison',
+  'Morse',
+  'Tapir',
+  'Okapi',
+  'Narval',
+  'Axolotl',
+  'Coyote',
+]
+
+const ADJECTIVES = [
+  'Enrage',
+  'Fou',
+  'Sauvage',
+  'Rapide',
+  'Ruse',
+  'Geant',
+  'Furieux',
+  'Timide',
+  'Malin',
+  'Turbulent',
+  'Joueur',
+  'Fier',
+  'Agile',
+  'Vaillant',
+  'Sournois',
+  'Curieux',
+  'Bavard',
+  'Farouche',
+  'Altier',
+  'Robuste',
+  'Tenace',
+  'Glouton',
+  'Feroce',
+  'Leste',
+  'Sagace',
+  'Galactique',
+  'Cosmique',
+  'Epique',
+  'Legendaire',
+]
+
+/** Génère un tag unique de la forme AnimalAdjectif1234 */
+export function generateAnimalTag(): string {
+  const animal = ANIMALS[Math.floor(Math.random() * ANIMALS.length)]
+  const adj = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)]
+  const num = String(Math.floor(Math.random() * 9000) + 1000)
+  return `${animal}${adj}${num}`
+}

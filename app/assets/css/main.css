@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+:root {
+  --card-width: 56px;
+  --card-height: 84px;
+  --card-radius: 14px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --card-width: 64px;
+    --card-height: 96px;
+  }
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+}
+
+/* Custom scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(251 146 60) transparent;
+}
+
+/* Card flip animation */
+.card-flip {
+  perspective: 600px;
+}
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+.card-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-face,
+.card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Prevent text selection during game */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Safe area for mobile notch */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
